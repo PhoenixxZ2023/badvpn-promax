@@ -194,8 +194,11 @@ function menu() {
     done
     printf '\e[1;36m┣%s┫\e[0m\n' "$(printf '━%.0s' $(seq 1 $((W-2))))"
     printf '\e[1;36m┃\e[0m \e[1;36mVPS ›\e[0m  Digite a opção e pressione Enter%*s\e[1;36m┃\e[0m\n' "$((W-42))" ''
-    printf '\e[1;36m┗%s┛\e[0m\n' "$(printf '━%.0s' $(seq 1 $((W-2))))"
+    printf '\e[1;36m┗%s┛\e[0m' "$(printf '━%.0s' $(seq 1 $((W-2))))"
+    # Cursor dentro da caixa, logo apos o texto do prompt.
+    printf '\e[1A\e[42C'
     read op
+    printf '\n'
     case $op in
         1|01) install_badvpn ;;
         2|02) check_installed && add_port || echo -e "\e[1;31mINSTALE O BADVPN PRIMEIRO (OPÇÃO 01)\e[0m" ;;
