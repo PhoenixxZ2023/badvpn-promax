@@ -168,20 +168,33 @@ function stop_dashboard() {
 
 # ==================== MENU ====================
 function menu() {
-    banner
-    echo -e "\e[1;33m[\e[1;31m01\e[1;33m]\e[1;36m INSTALAR BADVPN (RUST EDITION)\e[0m"
-    echo -e "\e[1;33m[\e[1;31m02\e[1;33m]\e[1;36m ADICIONAR PORTA NORMAL\e[0m"
-    echo -e "\e[1;33m[\e[1;31m03\e[1;33m]\e[1;36m REMOVER PORTA\e[0m"
-    echo -e "\e[1;33m[\e[1;31m04\e[1;33m]\e[1;36m LISTAR PORTAS ATIVAS\e[0m"
-    echo -e "\e[1;33m[\e[1;31m05\e[1;33m]\e[1;36m STATUS DE UMA PORTA\e[0m"
-    echo -e "\e[1;33m[\e[1;31m06\e[1;33m]\e[1;36m VER LOGS DO SISTEMA\e[0m"
-    echo -e "\e[1;33m[\e[1;31m07\e[1;33m]\e[1;36m OTIMIZAR REDE (SYSCTL)\e[0m"
-    echo -e "\e[1;33m[\e[1;31m08\e[1;33m]\e[1;36m ATIVAR MODO TURBO 🔥\e[0m"
-    echo -e "\e[1;33m[\e[1;31m09\e[1;33m]\e[1;36m INICIAR DASHBOARD WEB\e[0m"
-    echo -e "\e[1;33m[\e[1;31m10\e[1;33m]\e[1;36m PARAR DASHBOARD WEB\e[0m"
-    echo -e "\e[1;33m[\e[1;31m11\e[1;33m]\e[1;36m SAIR\e[0m"
-    echo ""
-    echo -ne "\e[1;37mOPÇÃO: \e[0m"
+    clear
+    local W=62 titulo="BADVPN PRO (RUST) - MENU" esq dir
+    esq=$(( (W-4-${#titulo}) / 2 )); dir=$(( W-4-${#titulo}-esq ))
+    printf '\e[1;36m┏%s┓\e[0m\n' "$(printf '━%.0s' $(seq 1 $((W-2))))"
+    printf '\e[1;36m┃\e[0m \e[1;34;47m%*s%s%*s\e[0m \e[1;36m┃\e[0m\n' "$esq" '' "$titulo" "$dir" ''
+    printf '\e[1;36m┣%s┫\e[0m\n' "$(printf '━%.0s' $(seq 1 $((W-2))))"
+    local opcoes=(
+        "01|INSTALAR BADVPN (RUST EDITION)"
+        "02|ADICIONAR PORTA NORMAL"
+        "03|REMOVER PORTA"
+        "04|LISTAR PORTAS ATIVAS"
+        "05|STATUS DE UMA PORTA"
+        "06|VER LOGS DO SISTEMA"
+        "07|OTIMIZAR REDE (SYSCTL)"
+        "08|ATIVAR MODO TURBO"
+        "09|INICIAR DASHBOARD WEB"
+        "10|PARAR DASHBOARD WEB"
+        "11|SAIR"
+    )
+    local item num rotulo
+    for item in "${opcoes[@]}"; do
+        num=${item%%|*}; rotulo=${item#*|}
+        printf '\e[1;36m┃\e[0m \e[1;93m[\e[1;96m%s\e[1;93m]\e[0m . \e[1m%-*s\e[0m \e[1;36m┃\e[0m\n' "$num" "$((W-13))" "$rotulo"
+    done
+    printf '\e[1;36m┣%s┫\e[0m\n' "$(printf '━%.0s' $(seq 1 $((W-2))))"
+    printf '\e[1;36m┃\e[0m \e[1;36mVPS ›\e[0m  %- *s\e[1;36m┃\e[0m\n' "$((W-12))" "Digite a opção e pressione Enter"
+    printf '\e[1;36m┗%s┛\e[0m\n' "$(printf '━%.0s' $(seq 1 $((W-2))))"
     read op
     case $op in
         1|01) install_badvpn ;;
