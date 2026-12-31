@@ -196,7 +196,7 @@ function menu() {
     printf '\e[1;36m┃\e[0m \e[1;36mVPS ›\e[0m  Digite a opção e pressione Enter%*s\e[1;36m┃\e[0m\n' "$((W-42))" ''
     printf '\e[1;36m┗%s┛\e[0m' "$(printf '━%.0s' $(seq 1 $((W-2))))"
     # Cursor dentro da caixa, logo apos o texto do prompt.
-    printf '\e[1A\e[42C'
+    printf '\e[1A\e[43G'
     read op
     printf '\n'
     case $op in
