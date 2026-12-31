@@ -169,7 +169,7 @@ function stop_dashboard() {
 # ==================== MENU ====================
 function menu() {
     clear
-    local W=$(tput cols 2>/dev/null || echo 62); (( W > 62 )) && W=62; (( W < 40 )) && W=40; local titulo="BADVPN PRO (RUST) - MENU" esq dir
+    local W=$(tput cols 2>/dev/null || echo 62); (( W > 56 )) && W=56; (( W < 40 )) && W=40; local titulo="BADVPN PRO (RUST) - MENU" esq dir
     esq=$(( (W-4-${#titulo}) / 2 )); dir=$(( W-4-${#titulo}-esq ))
     printf '\e[1;36m┏%s┓\e[0m\n' "$(printf '━%.0s' $(seq 1 $((W-2))))"
     printf '\e[1;36m┃\e[0m \e[1;34;47m%*s%s%*s\e[0m \e[1;36m┃\e[0m\n' "$esq" '' "$titulo" "$dir" ''
@@ -193,7 +193,7 @@ function menu() {
         printf '\e[1;36m┃\e[0m \e[1;93m[\e[1;96m%s\e[1;93m]\e[0m . \e[1;97m%-*s\e[0m \e[1;36m┃\e[0m\n' "$num" "$((W-13))" "$rotulo"
     done
     printf '\e[1;36m┣%s┫\e[0m\n' "$(printf '━%.0s' $(seq 1 $((W-2))))"
-    printf '\e[1;36m┃\e[0m \e[1;36mVPS ›\e[0m  %- *s\e[1;36m┃\e[0m\n' "$((W-12))" "Digite a opção e pressione Enter"
+    printf '\e[1;36m┃\e[0m \e[1;36mVPS ›\e[0m  %-*s\e[1;36m┃\e[0m\n' "$((W-12))" "Digite a opção e pressione Enter"
     printf '\e[1;36m┗%s┛\e[0m\n' "$(printf '━%.0s' $(seq 1 $((W-2))))"
     read op
     case $op in
