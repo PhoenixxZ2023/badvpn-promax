@@ -193,7 +193,7 @@ function menu() {
         printf '\e[1;36m┃\e[0m \e[1;93m[\e[1;96m%s\e[1;93m]\e[0m . \e[1;97m%-*s\e[0m \e[1;36m┃\e[0m\n' "$num" "$((W-11))" "$rotulo"
     done
     printf '\e[1;36m┣%s┫\e[0m\n' "$(printf '━%.0s' $(seq 1 $((W-2))))"
-    printf '\e[1;36m┃\e[0m \e[1;36mVPS ›\e[0m  %-*s\e[1;36m┃\e[0m\n' "$((W-10))" "Digite a opção e pressione Enter"
+    printf '\e[1;36m┃\e[0m \e[1;36mVPS ›\e[0m  Digite a opção e pressione Enter%*s\e[1;36m┃\e[0m\n' "$((W-42))" ''
     printf '\e[1;36m┗%s┛\e[0m\n' "$(printf '━%.0s' $(seq 1 $((W-2))))"
     read op
     case $op in
