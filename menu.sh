@@ -63,17 +63,17 @@ cat > ${SERVICE_DIR}/badvpn-${port}.service <<EOF
 Description=BADVPN UDPGW (RUST) NA PORTA ${port}
 After=network.target
 [Service]
-ExecStart=${BIN} --listen-addr 127.0.0.1:${port} --max-clients 1000 --max-connections-for-client 10 --client-socket-sndbuf 256000
+ExecStart=${BIN} --listen-addr 127.0.0.1:${port} --max-clients 10000 --max-connections-for-client 10 --client-socket-sndbuf 256000
 Nice=-10
 Restart=always
-LimitNOFILE=65535
+LimitNOFILE=120000
 [Install]
 WantedBy=multi-user.target
 EOF
     systemctl daemon-reload
     systemctl enable badvpn-${port}.service >/dev/null 2>&1
     systemctl start badvpn-${port}.service >/dev/null 2>&1
-    echo -e "\e[1;32m✔ PORTA ${port} ATIVADA COM CAPACIDADE PARA 1000 CLIENTES.\e[0m"
+    echo -e "\e[1;32m✔ PORTA ${port} ATIVADA COM CAPACIDADE PARA 10000 CLIENTES.\e[0m"
 }
 
 function remove_port() {
@@ -139,10 +139,10 @@ cat > ${SERVICE_DIR}/badvpn-turbo-${turbo_port}.service <<EOF
 Description=BADVPN TURBO (RUST) NA PORTA ${turbo_port}
 After=network.target
 [Service]
-ExecStart=${BIN} --listen-addr 127.0.0.1:${turbo_port} --max-clients 2000 --client-socket-sndbuf 1048576
+ExecStart=${BIN} --listen-addr 127.0.0.1:${turbo_port} --max-clients 10000 --client-socket-sndbuf 1048576
 Nice=-15
 Restart=always
-LimitNOFILE=65535
+LimitNOFILE=120000
 [Install]
 WantedBy=multi-user.target
 EOF
