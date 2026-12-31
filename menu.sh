@@ -169,7 +169,7 @@ function stop_dashboard() {
 # ==================== MENU ====================
 function menu() {
     clear
-    local W=${COLUMNS:-62}; (( W > 62 )) && W=62; (( W < 40 )) && W=40; local titulo="BADVPN PRO (RUST) - MENU" esq dir
+    local W=$(tput cols 2>/dev/null || echo 62); (( W > 62 )) && W=62; (( W < 40 )) && W=40; local titulo="BADVPN PRO (RUST) - MENU" esq dir
     esq=$(( (W-4-${#titulo}) / 2 )); dir=$(( W-4-${#titulo}-esq ))
     printf '\e[1;36m┏%s┓\e[0m\n' "$(printf '━%.0s' $(seq 1 $((W-2))))"
     printf '\e[1;36m┃\e[0m \e[1;34;47m%*s%s%*s\e[0m \e[1;36m┃\e[0m\n' "$esq" '' "$titulo" "$dir" ''
