@@ -185,15 +185,15 @@ function menu() {
         "08|ATIVAR MODO TURBO"
         "09|INICIAR DASHBOARD WEB"
         "10|PARAR DASHBOARD WEB"
-        "11|SAIR"
+        "00|SAIR"
     )
     local item num rotulo
     for item in "${opcoes[@]}"; do
         num=${item%%|*}; rotulo=${item#*|}
-        printf '\e[1;36m┃\e[0m \e[1;93m[\e[1;96m%s\e[1;93m]\e[0m . \e[1;97m%-*s\e[0m \e[1;36m┃\e[0m\n' "$num" "$((W-13))" "$rotulo"
+        printf '\e[1;36m┃\e[0m \e[1;93m[\e[1;96m%s\e[1;93m]\e[0m . \e[1;97m%-*s\e[0m \e[1;36m┃\e[0m\n' "$num" "$((W-11))" "$rotulo"
     done
     printf '\e[1;36m┣%s┫\e[0m\n' "$(printf '━%.0s' $(seq 1 $((W-2))))"
-    printf '\e[1;36m┃\e[0m \e[1;36mVPS ›\e[0m  %-*s\e[1;36m┃\e[0m\n' "$((W-12))" "Digite a opção e pressione Enter"
+    printf '\e[1;36m┃\e[0m \e[1;36mVPS ›\e[0m  %-*s\e[1;36m┃\e[0m\n' "$((W-10))" "Digite a opção e pressione Enter"
     printf '\e[1;36m┗%s┛\e[0m\n' "$(printf '━%.0s' $(seq 1 $((W-2))))"
     read op
     case $op in
@@ -207,7 +207,7 @@ function menu() {
         8|08) check_installed && modo_turbo_badvpn || echo -e "\e[1;31mINSTALE O BADVPN PRIMEIRO (OPÇÃO 01)\e[0m" ;;
         9|09) launch_dashboard ;;
         10) stop_dashboard ;;
-        11) exit 0 ;;
+        0|00) exit 0 ;;
         *) echo -e "\e[1;31mOPÇÃO INVÁLIDA!\e[0m" ;;
     esac
     echo ""
